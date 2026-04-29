@@ -1,0 +1,26 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "baseUrl": ".",
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@em-cms/em-cms-shared": ["libs/em-cms-shared/src/index.ts"],
+      "@em-cms/em-models": ["libs/em-models/src/index.ts"],
+      "@em/em-ng-components": ["libs/em-ng-components/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

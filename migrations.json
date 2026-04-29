@@ -1,0 +1,11 @@
+{
+  "migrations": [
+    {
+      "version": "18.1.1-alpha.0",
+      "description": "Updates @angular-eslint to v18.2",
+      "factory": "./migrations/update-18-2-0/update-18-2-0",
+      "package": "@angular-eslint/schematics",
+      "name": "update-18-2-0"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!-- <p-carousel
+  [value]="carousel"
+  styleClass="custom-carousel"
+  [numVisible]="4"
+  [numScroll]="2"
+  [circular]="true"
+  [autoplayInterval]="3000"
+  [responsiveOptions]="responsiveOptions"
+  [showNavigators]="false"
+  [showIndicators]="false"
+>
+  <ng-template let-photo pTemplate="item">
+    <div class="photo-item" *ngIf="!photo.urlOfContent.includes('mp4')">
+      <img
+        src="{{ photo.urlOfContent }}"
+        class="img-fluid photo-image"
+        alt="{{ photo.title }}"
+      />
+    </div>
+  </ng-template>
+</p-carousel> -->
+
+<ng-container *ngIf="content$ | async; else loading">
+  <div class="container-fluid">
+    <div class="row" *ngFor="let row of contentsRows">
+      <div class="col" *ngFor="let col of row">
+
+        <div class="card" style="width: 20rem;">
+          <a href="{{ col.linkToContentSite }}" target="_blank">
+            <img src="{{ col.urlOfContent }}" class="img-fluid" alt="{{ col.title }}">
+          </a>
+          <div class="card-body">
+            <h5 class="card-title">{{ col.title }}</h5>
+            <p class="card-text">{{ col.subTitle }}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-template #loading>
+Loading paintings...
+</ng-template>
+

@@ -1,0 +1,40 @@
+<div class="main-container">
+  <div class="album py-5 bg-light">
+    <div class="container-fluid">
+      <header class="pb-3 mb-4 border-bottom">
+          <span class="fs-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book-fill" viewBox="0 0 16 16">
+              <path d="M8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
+            </svg>
+            ADMIN DASHBOARD</span>
+      </header>
+      <ul class="nav justify-content-center">
+        <li class="nav-item">
+          <a routerLink="manage-home" class="nav-link px-2 text-black">Home |</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="manage-ts-watch" class="nav-link px-2 text-black">TS Watch |</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="manage-blog" class="nav-link px-2 text-black">Manage Blog |</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="manage-media" class="nav-link px-2 text-black">Manage Media |</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="manage-sites" class="nav-link px-2 text-black">Manage Sites |</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="manage-users" class="nav-link px-2 text-black">Manage Users</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="manage-content" class="nav-link px-2 text-black">| Manage Content</a>
+        </li>
+      </ul>
+      <div class="container-fluid">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+
+  </div>

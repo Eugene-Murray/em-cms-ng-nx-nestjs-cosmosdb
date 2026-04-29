@@ -1,0 +1,70 @@
+<div class="container-fluid main-container">
+  <div class="album py-5 bg-light">
+  <div class="container-fluid">
+    <header class="pb-3 mb-4 border-bottom">
+      <span class="fs-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-quote" viewBox="0 0 16 16">
+          <path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"/>
+        </svg>BLOG</span
+      >
+    </header>
+    <div class="container-fluid">
+      <h3 class="tags"><span class="badge bg-secondary">Angular</span>
+        <span class="badge bg-secondary">Nest.js</span>
+        <span class="badge bg-secondary">Azure</span>
+        <span class="badge bg-secondary">CosmosDB</span>
+        <span class="badge bg-secondary">RX.js</span>
+        <span class="badge bg-secondary">TypeScript</span>
+        <span class="badge bg-secondary">NGRX</span>
+        <span class="badge bg-secondary">Git</span>
+        <span class="badge bg-secondary">GitHub</span>
+        <span class="badge bg-secondary">Blazor</span>
+        <span class="badge bg-secondary">Asp.Net</span>
+        <span class="badge bg-secondary">C#</span>
+        <span class="badge bg-secondary">CSS3</span>
+        <span class="badge bg-secondary">Canvas</span>
+        <span class="badge bg-secondary">Creative Coding</span>
+      </h3>
+    </div>
+    <ng-container *ngIf="isBlogArticlesLoading$ | async; else articleList">
+      <div class="container">Loading blog posts...</div>
+    </ng-container>
+    <ng-template #articleList>
+      <div class="container-fluid">
+        <div class="row" *ngFor="let contentRow of content$ | async">
+           <div class="col" *ngFor="let articleCol of contentRow">
+            <div class="card" style="width: 25rem">
+              <img *ngIf="articleCol?.urlOfContent !== ''"
+                src="{{ articleCol.urlOfContent }}"
+                class="img-fluid"
+                alt="{{ articleCol.title }}"
+              />
+              <img *ngIf="articleCol?.urlOfContent === ''"
+                src="https://live.staticflickr.com/65535/52687648128_ee05ec24e3.jpg"
+                class="img-fluid"
+                alt="{{ articleCol.title }}"
+              />
+
+              <div class="card-body">
+                <ng-container *ngIf="articleCol?.tags">
+                  <strong class="d-inline-block mb-2 text-primary" *ngFor="let tag of articleCol.tags">{{ tag }}</strong>
+                </ng-container>
+
+                <h4 class="card-title">{{ articleCol.title }}</h4>
+                <p class="fst-italic fw-light">{{ articleCol.createdAt }}</p>
+                <hr>
+                <p class="fw-normal">{{ articleCol.subTitle }}</p>
+
+                <a routerLink="{{ articleCol.articleLink }}" class="nav-link px-2">Read article...</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </ng-template>
+  </div>
+</div>
+</div>
+
+

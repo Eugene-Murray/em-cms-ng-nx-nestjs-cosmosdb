@@ -1,0 +1,12 @@
+.main-container {
+  background-color: white;
+  min-height: 83vh;
+
+  .bg-secondary {
+    cursor: pointer;
+
+    &:hover {
+      color: #dd8e06;
+    }
+  }
+}

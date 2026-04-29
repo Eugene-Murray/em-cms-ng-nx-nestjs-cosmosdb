@@ -1,0 +1,90 @@
+<div class="py-5 bg-light main-container">
+  <div class="container-fluid">
+    <header class="pb-3 mb-4 border-bottom">
+      <span class="fs-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="40"
+          height="32"
+          fill="currentColor"
+          class="bi bi-bounding-box"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M5 2V0H0v5h2v6H0v5h5v-2h6v2h5v-5h-2V5h2V0h-5v2H5zm6 1v2h2v6h-2v2H5v-2H3V5h2V3h6zm1-2h3v3h-3V1zm3 11v3h-3v-3h3zM4 15H1v-3h3v3zM1 4V1h3v3H1z"
+          />
+        </svg>
+        WEB DEVELOPMENT NEWS - BING NEWS API</span
+      >
+    </header>
+
+    <!-- <div class="row">
+      <div class="col border-warning bg-light">
+        <h3><span class="badge bg-secondary m-1">JS Lib Watch</span></h3>
+
+        <div class="card mb-1" *ngFor="let jsLib of jsLibList">
+          <div class="card-body">
+            <img
+              class="img-thumbnail mb-1"
+              *ngIf="jsLib?.thumbnailUrl"
+              src="{{ jsLib?.thumbnailUrl }}"
+              alt="{{ jsLib.name }}"
+            />
+            <h5 class="card-title">{{ jsLib?.name }}</h5>
+            <p class="card-text">{{ jsLib?.shortDescription }}</p>
+            <p class="card-text">{{ jsLib?.description }}</p>
+            <p class="card-text">{{ jsLib?.displayUrl }}</p>
+            <p class="card-text">
+              <small class="text-muted">{{ jsLib?.rating }}</small>
+            </p>
+            <a href="{{ jsLib?.url }}" class="btn btn-primary" target="_blank"
+              >More</a
+            >
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="row">
+      <div class="col border-warning bg-light">
+        <h3>
+          <span
+            class="badge bg-secondary m-1"
+            *ngFor="let topic of bingNewsArticleTopics"
+            (click)="onSelectTopic(topic)"
+          >
+            {{ topic }}
+          </span>
+        </h3>
+
+        <h1><span class="badge text-bg-success">{{ selectedTopic }}</span></h1>
+
+        <div class="card mb-1" *ngFor="let article of bingNewsArticles">
+          <div class="card-body">
+            <img
+              class="img-thumbnail mb-1"
+              *ngIf="article?.thumbnailUrl"
+              src="{{ article?.thumbnailUrl }}"
+              alt="{{ article.name }}"
+            />
+            <h4 class="card-title fw-bold">{{ article?.name }}</h4>
+            <p class="card-text">{{ article?.snippet }}</p>
+            <p class="card-text">
+              <small class="fst-italic fw-semibold">{{ article?.datePublishedDisplayText ?? article?.dateLastCrawled | date
+              }}</small>
+            </p>
+            <a href="{{ article?.url }}" class="btn btn-primary" target="_blank"
+              >
+              {{ article?.displayUrl }}
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-right-square-fill" viewBox="0 0 16 16">
+                <path d="M14 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zM5.904 10.803 10 6.707v2.768a.5.5 0 0 0 1 0V5.5a.5.5 0 0 0-.5-.5H6.525a.5.5 0 1 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 .707.707"/>
+              </svg>
+              </a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+@import '../../../../styles/colors';
+
+
+.title-font {
+    //font-family: shlop,sans-serif;
+    font-family: elfreth,sans-serif;
+    //font-family: lust-script,sans-serif;
+    //font-family: fira-sans,sans-serif;
+    font-family: acier-bat-gris,sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+
+    animation: bounce; /* referring directly to the animation's @keyframe declaration */
+    animation-duration: 2s; /* don't forget to set a duration! */
+}
+
+.sub-title-font {
+    animation: pulse;
+    animation-duration: 2s;
+    color: $orange;
+}
+
+.carousel-section {
+    background-color: $blue;
+}
+
+.twitter-section {
+    background-color: $teal;
+    min-height: calc(100vh - 550px);
+}
+

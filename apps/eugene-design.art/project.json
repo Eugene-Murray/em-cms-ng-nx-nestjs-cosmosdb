@@ -1,0 +1,97 @@
+{
+  "name": "eugene-design.art",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "em-cms",
+  "sourceRoot": "apps/eugene-design.art/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/eugene-design.art",
+        "index": "apps/eugene-design.art/src/index.html",
+        "main": "apps/eugene-design.art/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/eugene-design.art/tsconfig.app.json",
+        "assets": [
+          "apps/eugene-design.art/src/favicon.ico",
+          "apps/eugene-design.art/src/assets"
+        ],
+        "styles": [
+          "apps/eugene-design.art/src/styles.scss",
+          "./node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "./node_modules/animate.css/animate.css"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/eugene-design.art/environments/environment.ts",
+              "with": "apps/eugene-design.art/environments/environment.development.ts"
+            }
+          ]
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "eugene-design.art:build:production"
+        },
+        "development": {
+          "buildTarget": "eugene-design.art:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "eugene-design.art:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/eugene-design.art/jest.config.ts"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "eugene-design.art:build"
+      }
+    }
+  }
+}

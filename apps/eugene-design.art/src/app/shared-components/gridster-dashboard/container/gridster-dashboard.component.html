@@ -1,0 +1,114 @@
+<div class="spinner-border" role="status" *ngIf="isLoadingWidgets">
+  <span class="visually-hidden">Loading...</span>
+</div>
+
+<ng-container *ngIf="isAdmin">
+        <div class="container overflow-hidden">
+          <div class="row gx-4">
+            <div class="col">
+             <div class="p-2 border bg-light">
+              <div class="widget-list">
+              <ul class="list-group">
+                <li class="list-group-item" *ngFor="let widget of widgets">
+                  {{ widget?.name }}
+                  <button type="button" class="btn btn-secondary position-absolute top-0 end-0" (click)="onAddWidget(widget?.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bookmark-plus" viewBox="0 0 16 16">
+                      <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/>
+                      <path d="M8 4a.5.5 0 0 1 .5.5V6H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V7H6a.5.5 0 0 1 0-1h1.5V4.5A.5.5 0 0 1 8 4z"/>
+                    </svg>
+                    Add Widget
+                  </button>
+                  </li>
+              </ul>
+            </div>
+          </div>
+            </div>
+            <div class="col">
+              <div class="p-2 border bg-light">
+
+                <button type="button" class="btn btn-secondary" >Create Dashboard</button>
+        <button type="button" class="btn btn-secondary" (click)="onSaveDashboardLayout()">Save Dashboard Layout to Azure CosmosDB</button>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="btn-group" role="group" aria-label="Basic example">
+          <ng-container *ngFor="let dashboard of dashboards">
+            <button type="button" class="btn btn-secondary" (click)="onSelectDashboard(dashboard?.dashboardId)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-easel" viewBox="0 0 16 16">
+                <path d="M8 0a.5.5 0 0 1 .473.337L9.046 2H14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1.85l1.323 3.837a.5.5 0 1 1-.946.326L11.092 11H8.5v3a.5.5 0 0 1-1 0v-3H4.908l-1.435 4.163a.5.5 0 1 1-.946-.326L3.85 11H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4.954L7.527.337A.5.5 0 0 1 8 0zM2 3v7h12V3H2z"/>
+              </svg>
+              {{ dashboard?.dashboardName }}</button>
+          </ng-container>
+        </div>
+
+        <!-- <ul class="list-group list-group-horizontal">
+          <li class="list-group-item" *ngFor="let dashboard of dashboards">
+            <button type="button" class="btn btn-secondary" (click)="onSelectDashboard(dashboard?.dashboardId)">{{ dashboard?.dashboardName }}</button></li>
+        </ul> -->
+
+
+</ng-container>
+
+<gridster [options]="options" *ngIf="!isLoadingWidgets">
+  <gridster-item [item]="widget" *ngFor="let widget of dashboardWidgets">
+    <div class="drag-handler widget-header">
+      <div class="item-buttons widget-header-buttons">
+        <div class="float-left header-margin-left"></div>
+        <h3 *ngIf="widget.name">{{ widget.name }}</h3>
+      </div>
+      <div class="float-end header-margin-right">
+        <h4>
+          <a
+            class="widget-header-btn px-2"
+            style="{ cursor: pointer; }"
+            (mousedown)="onConfigureItem($event, widget)"
+            (touchstart)="onConfigureItem($event, widget)"
+          >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-wrench" viewBox="0 0 16 16">
+            <path d="M.102 2.223A3.004 3.004 0 0 0 3.78 5.897l6.341 6.252A3.003 3.003 0 0 0 13 16a3 3 0 1 0-.851-5.878L5.897 3.781A3.004 3.004 0 0 0 2.223.1l2.141 2.142L4 4l-1.757.364L.102 2.223zm13.37 9.019.528.026.287.445.445.287.026.529L15 13l-.242.471-.026.529-.445.287-.287.445-.529.026L13 15l-.471-.242-.529-.026-.287-.445-.445-.287-.026-.529L11 13l.242-.471.026-.529.445-.287.287-.445.529-.026L13 11l.471.242z"/>
+          </svg></a>
+
+          <a
+            class="widget-header-btn"
+            style="{ cursor: pointer; }"
+            (mousedown)="onRemoveWidget($event, widget)"
+            (touchstart)="onRemoveWidget($event, widget)"
+          >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-square-fill" viewBox="0 0 16 16">
+            <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm3.354 4.646L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708z"/>
+          </svg>
+
+        </a>
+        </h4>
+      </div>
+    </div>
+    <div class="gridster-item-content" style="height: 200px; margin: 5px">
+      <!-- [ndcDynamicComponent]="widget.componentType"
+        [ndcDynamicInputs]="inputs"
+        [ndcDynamicOutputs]="outputs" -->
+      <!-- <ndc-dynamic
+
+
+        [ngComponentOutlet]="widget.componentType"
+                           [ndcDynamicInputs]="inputs"
+                           [ndcDynamicOutputs]="outputs"
+      ></ndc-dynamic> -->
+
+      <ng-container *ngComponentOutlet="widget.componentType;
+                            ndcDynamicInputs: inputs;
+                            ndcDynamicOutputs: outputs"
+                            ></ng-container>
+
+
+    </div>
+  </gridster-item>
+</gridster>
